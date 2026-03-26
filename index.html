@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRIDEX — Biznes Plan 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --accent: #e8ff00;
+    --accent2: #ff3c00;
+    --gray: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: rgba(245,244,240,0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.12s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 48px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .logo span { color: var(--white); }
+  nav ul {
+    display: flex; gap: 32px; list-style: none;
+  }
+  nav ul a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--accent); }
+  .nav-badge {
+    background: var(--accent);
+    color: var(--black);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(232,255,0,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(255,60,0,0.06) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 14px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  h1 .accent { color: var(--accent); }
+  h1 .stroke {
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+  }
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-cta {
+    margin-top: 48px;
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 14px 32px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--accent2);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute; right: 48px; bottom: 80px;
+    display: flex; flex-direction: column; gap: 32px;
+    opacity: 0;
+    animation: fadeLeft 0.8s 1s forwards;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 48px;
+    border-top: 1px solid var(--border);
+  }
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+  h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+
+  /* O FIRMIE */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p { color: #aaa; line-height: 1.8; margin-bottom: 20px; }
+  .about-values {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .value-card {
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .value-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .value-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .value-card:hover::before { transform: scaleY(1); }
+  .value-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .value-card h4 { font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+  .value-card p { font-size: 0.85rem; color: var(--muted); }
+
+  /* USŁUGI */
+  #uslugi { background: var(--gray); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+  .service-card {
+    background: var(--gray);
+    padding: 40px 32px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover { background: #222; }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(232,255,0,0.08);
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(232,255,0,0.15); }
+  .service-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+  .service-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .service-badge {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid rgba(232,255,0,0.3);
+    color: var(--accent);
+  }
+
+  /* PACZKI highlight */
+  .service-card.highlight-card {
+    background: rgba(232,255,0,0.04);
+    border: 1px solid rgba(232,255,0,0.2);
+  }
+  .service-card.highlight-card:hover { background: rgba(232,255,0,0.08); }
+
+  /* SWOT */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    margin-top: 0;
+  }
+  .swot-card {
+    padding: 48px 40px;
+    position: relative;
+  }
+  .swot-S { background: rgba(232,255,0,0.06); }
+  .swot-W { background: rgba(255,60,0,0.05); }
+  .swot-O { background: rgba(0,200,150,0.05); }
+  .swot-T { background: rgba(150,0,255,0.05); }
+  .swot-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 8px;
+    opacity: 0.15;
+    position: absolute; top: 24px; right: 32px;
+  }
+  .swot-S .swot-label { color: var(--accent); }
+  .swot-W .swot-label { color: var(--accent2); }
+  .swot-O .swot-label { color: #00c896; }
+  .swot-T .swot-label { color: #9600ff; }
+  .swot-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+  }
+  .swot-S .swot-title { color: var(--accent); }
+  .swot-W .swot-title { color: #ff6644; }
+  .swot-O .swot-title { color: #00c896; }
+  .swot-T .swot-title { color: #bb66ff; }
+  .swot-list { list-style: none; }
+  .swot-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+    color: #ccc;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .swot-list li::before {
+    content: '→';
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* FINANSE */
+  #finanse { background: var(--gray); }
+  .finance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+  .finance-card {
+    border: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  .finance-card:hover { border-color: var(--accent); }
+  .finance-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .finance-label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .finance-note { font-size: 0.75rem; color: #555; margin-top: 6px; }
+
+  .timeline {
+    display: flex; gap: 0; position: relative;
+    margin-top: 48px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .timeline-item {
+    flex: 1;
+    padding-top: 48px;
+    padding-right: 24px;
+    position: relative;
+  }
+  .timeline-dot {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 16px; height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  .timeline-phase {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .timeline-item h4 { font-weight: 600; margin-bottom: 8px; }
+  .timeline-item p { font-size: 0.82rem; color: var(--muted); }
+
+  /* 24/7 SECTION */
+  #dostepnosc {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: var(--black);
+  }
+  .big-247 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(6rem, 20vw, 18rem);
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232,255,0,0.2);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+  }
+  .dostep-content { position: relative; z-index: 2; }
+  .dostep-content h2 { margin-bottom: 24px; }
+  .dostep-content p { color: var(--muted); max-width: 560px; margin: 0 auto 48px; font-size: 1rem; }
+  .dostep-features {
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+  }
+  .dostep-feat {
+    background: rgba(232,255,0,0.05);
+    border: 1px solid rgba(232,255,0,0.15);
+    padding: 20px 32px;
+    text-align: left;
+    min-width: 200px;
+  }
+  .dostep-feat .icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .dostep-feat h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+  .dostep-feat p { font-size: 0.78rem; color: var(--muted); }
+
+  /* FUNDATORZY / TEAM */
+  #team { background: var(--gray); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .team-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .team-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .team-avatar {
+    width: 56px; height: 56px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--black);
+    margin-bottom: 20px;
+  }
+  .team-card h4 { font-weight: 600; margin-bottom: 4px; }
+  .team-role { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .team-card p { font-size: 0.83rem; color: var(--muted); }
+
+  /* KONTAKT */
+  #kontakt { background: var(--black); text-align: center; }
+  .kontakt-inner { max-width: 640px; margin: 0 auto; }
+  .kontakt-inner h2 { margin-bottom: 16px; }
+  .kontakt-inner p { color: var(--muted); margin-bottom: 40px; }
+  .kontakt-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; margin-bottom: 40px;
+  }
+  .kontakt-item {
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    transition: border-color 0.3s;
+  }
+  .kontakt-item:hover { border-color: var(--accent); }
+  .kontakt-item .k-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .kontakt-item .k-val { font-weight: 500; font-size: 0.95rem; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  footer .logo { font-size: 1.2rem; }
+
+  /* TICKER */
+  .ticker-wrap {
+    overflow: hidden;
+    background: var(--accent);
+    padding: 12px 0;
+    border-top: 2px solid var(--accent2);
+  }
+  .ticker-inner {
+    display: flex; white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--black);
+    letter-spacing: 0.12em;
+    padding: 0 32px;
+  }
+  .ticker-item span { color: var(--accent2); margin-right: 32px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav ul { display: none; }
+    section { padding: 64px 24px; }
+    #hero { padding: 100px 24px 64px; }
+    .about-grid, .swot-grid, .finance-grid, .team-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; flex-direction: row; margin-top: 48px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .kontakt-grid { grid-template-columns: 1fr; }
+    .timeline { flex-direction: column; gap: 32px; }
+    .timeline::before { display: none; }
+    .timeline-item { padding-top: 0; padding-left: 32px; }
+    .timeline-dot { top: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">STRIDE<span>X</span></div>
+  <ul>
+    <li><a href="#ofirmie">O firmie</a></li>
+    <li><a href="#uslugi">Usługi</a></li>
+    <li><a href="#swot">Analiza SWOT</a></li>
+    <li><a href="#finanse">Finanse</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div class="nav-badge">Otwarty 24/7</div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="position:fixed;top:73px;left:0;right:0;z-index:99">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span>★</span> STRIDEX — RUCH BEZ GRANIC</span>
+    <span class="ticker-item"><span>★</span> OTWARTY 24/7</span>
+    <span class="ticker-item"><span>★</span> PUNKT NADAWANIA PACZEK</span>
+    <span class="ticker-item"><span>★</span> ODZIEŻ SPORTOWA PREMIUM</span>
+    <span class="ticker-item"><span>★</span> STRIDEX — RUCH BEZ GRANIC</span>
+    <span class="ticker-item"><span>★</span> OTWARTY 24/7</span>
+    <span class="ticker-item"><span>★</span> PUNKT NADAWANIA PACZEK</span>
+    <span class="ticker-item"><span>★</span> ODZIEŻ SPORTOWA PREMIUM</span>
+    <span class="ticker-item"><span>★</span> STRIDEX — RUCH BEZ GRANIC</span>
+    <span class="ticker-item"><span>★</span> OTWARTY 24/7</span>
+    <span class="ticker-item"><span>★</span> PUNKT NADAWANIA PACZEK</span>
+    <span class="ticker-item"><span>★</span> ODZIEŻ SPORTOWA PREMIUM</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Biznes Plan 2025 — Polska</div>
+    <h1>
+      STRIDE<span class="accent">X</span><br>
+      <span class="stroke">MOVE</span><br>
+      BEYOND
+    </h1>
+    <p class="hero-sub">Marka sportowa nowej generacji — odzież, sprzęt, usługi kurierskie i community hub. Obecność 24/7, dostępność bez kompromisów.</p>
+    <div class="hero-cta">
+      <a href="#uslugi" class="btn-primary">Zobacz ofertę</a>
+      <a href="#swot" class="btn-outline">Analiza SWOT</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Dostępność</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Kategorii produktów</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">PLN</div>
+      <div class="stat-label">Waluta rozliczeń</div>
+    </div>
+  </div>
+</section>
+
+<!-- O FIRMIE -->
+<section id="ofirmie">
+  <div class="section-tag">01 — O firmie</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>KIM<br>JESTEŚMY</h2>
+      <p>STRIDEX to polska marka odzieży sportowej i lifestylowej, inspirowana duchem rywalizacji i estetyką ruchu. Łączymy wysoką jakość produktów z przystępną ceną i innowacyjną obecnością w przestrzeni miejskiej.</p>
+      <p>Nasze sklepy działają <strong style="color:var(--accent)">całą dobę, 7 dni w tygodniu</strong> — bo sport nie zna godzin. Oferujemy nie tylko odzież, ale też usługi uzupełniające: punkt nadawania paczek, strefa siłowni otwarta całą dobę i kawiarnia energetyczna.</p>
+      <p>Misja: <em>"Demokratyzacja sportu — każdy, zawsze, wszędzie."</em></p>
+    </div>
+    <div class="about-values">
+      <div class="value-card reveal">
+        <div class="value-icon">⚡</div>
+        <h4>Dostępność 24/7</h4>
+        <p>Sklep i usługi otwarte całą dobę. Bez wyjątków.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🏆</div>
+        <h4>Jakość Premium</h4>
+        <p>Materiały techniczne klasy A w rozsądnej cenie.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🌍</div>
+        <h4>Polskie korzenie</h4>
+        <p>Projektowane w Polsce, szyte z myślą o Europie.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">📦</div>
+        <h4>Logistyka w jednym</h4>
+        <p>Kup, zwróć, wyślij paczkę — wszystko w jednym miejscu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USŁUGI -->
+<section id="uslugi">
+  <div class="section-tag">02 — Zakres usług</div>
+  <h2>CO<br>OFERUJEMY</h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Odzież Sportowa</h3>
+      <p>Kolekcje treningowe, biegowe, siłowniowe i streetwear. Techniczne tkaniny odprowadzające pot, antybakteryjne wykończenia, elastyczne kroje dopasowane do ruchu.</p>
+      <div class="service-badge">Core Product</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3>Obuwie Sportowe</h3>
+      <p>Buty do biegania, treningowe, lifestyle. Współpraca z lokalnymi producentami i limitowane kolaboracje z polskimi artystami i sportowcami.</p>
+      <div class="service-badge">Key Product</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3>Sprzęt & Akcesoria</h3>
+      <p>Bidony, torby sportowe, opaski, worki, skarpetki techniczne, odzież termoaktywna i zestawy startowe dla biegaczy i rowerzystów.</p>
+      <div class="service-badge">Accessories</div>
+    </div>
+    <div class="service-card highlight-card reveal">
+      <div class="service-num">04</div>
+      <h3>📦 Punkt Nadawania Paczek</h3>
+      <p>Zintegrowany punkt InPost, DPD i DHL. Klienci mogą nadać, odebrać i zwrócić paczki 24/7 — automaty paczkowe na zewnątrz sklepu dostępne całą dobę. Idealne połączenie z zakupami.</p>
+      <div class="service-badge">Unikalna usługa</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <h3>Strefa Fitness 24/7</h3>
+      <p>Przy każdym flagship store — ministrefa siłowni otwarta całą dobę. Karnet miesięczny w niskiej cenie wliczony w program lojalnościowy STRIDEX PASS.</p>
+      <div class="service-badge">Innowacja</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <h3>E-Commerce & Customizacja</h3>
+      <p>Sklep online z konfiguratoriem butów i odzieży (wybór koloru, nadruku, haftu). Dostawa w 24h na terenie Polski. Subskrypcja sportowego box'a miesięcznego.</p>
+      <div class="service-badge">Digital</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">07</div>
+      <h3>Kawiarnia Energetyczna</h3>
+      <p>Bar z napojami proteinowymi, smoothie i kawą specialty. Darmowe WiFi, strefy ładowania urządzeń. Miejsce spotkań społeczności sportowej — własny pomysł STRIDEX.</p>
+      <div class="service-badge">Pomysł własny</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">08</div>
+      <h3>Program Lojalnościowy</h3>
+      <p>STRIDEX PASS — punkty za zakupy, nadanie paczki, wizytę w siłowni. Kumulowane punkty to darmowy sprzęt, zniżki i dostęp do limitowanych dropin'ów kolekcji.</p>
+      <div class="service-badge">Retention</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">09</div>
+      <h3>Eventy & Współprace</h3>
+      <p>Organizacja lokalnych biegów, turniejów i dni sportu. Sponsoring zawodników amatorów. Kolaboracje z siłowniami, boiskami i klubami sportowymi w całej Polsce.</p>
+      <div class="service-badge">Community</div>
+    </div>
+  </div>
+</section>
+
+<!-- SWOT -->
+<section id="swot" style="background:var(--black)">
+  <div class="section-tag">03 — Analiza Strategiczna</div>
+  <h2>ANALIZA<br>SWOT</h2>
+  <div class="swot-grid">
+    <div class="swot-card swot-S reveal">
+      <div class="swot-label">S</div>
+      <div class="swot-title">Mocne Strony</div>
+      <ul class="swot-list">
+        <li>Unikalny model 24/7 — brak bezpośredniej konkurencji w Polsce</li>
+        <li>Połączenie sklepu z punktem paczek przyciąga ruch organiczny</li>
+        <li>Własna strefa fitness = stały powrót klientów</li>
+        <li>Silna tożsamość wizualna i brand storytelling</li>
+        <li>Możliwość customizacji produktów online i offline</li>
+        <li>Program lojalnościowy angażujący wielokanałowo</li>
+        <li>Kawiarnia jako hub społeczności sportowej</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-W reveal">
+      <div class="swot-label">W</div>
+      <div class="swot-title">Słabe Strony</div>
+      <ul class="swot-list">
+        <li>Wysokie koszty operacyjne przy otwarciu 24/7 (ochrona, media)</li>
+        <li>Brak rozpoznawalności marki na starcie vs. Adidas/Nike</li>
+        <li>Konieczność dużego kapitału startowego na wynajem i wyposażenie</li>
+        <li>Złożony model operacyjny wymaga doświadczonego managementu</li>
+        <li>Ryzyko sezonowości sprzedaży odzieży sportowej</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-O reveal">
+      <div class="swot-label">O</div>
+      <div class="swot-title">Szanse</div>
+      <ul class="swot-list">
+        <li>Rosnący rynek sportowy w Polsce — wzrost o 12% r/r</li>
+        <li>Trend "athleisure" — odzież sportowa na co dzień</li>
+        <li>E-commerce paczkowy — 2,4 mld paczek rocznie w Polsce</li>
+        <li>Popularność siłowni i biegania po pandemii</li>
+        <li>Luka rynkowa: brak polskiej premium marki sportowej</li>
+        <li>Możliwość ekspansji na rynki CEE (Czechy, Słowacja, Rumunia)</li>
+        <li>Partnerstwa B2B z siłowniami, szkołami i korporacjami</li>
+      </ul>
+    </div>
+    <div class="swot-card swot-T reveal">
+      <div class="swot-label">T</div>
+      <div class="swot-title">Zagrożenia</div>
+      <ul class="swot-list">
+        <li>Dominacja Adidas, Nike i Decathlon w świadomości konsumentów</li>
+        <li>Wzrost kosztów energii i płac minimalnej przy pracy 24/7</li>
+        <li>Ryzyko podróbek i szybkiego kopiowania konceptu</li>
+        <li>Zmienne regulacje prawa pracy dla nocnych zmian</li>
+        <li>Recesja ekonomiczna — odzież premium to zakup uznaniowy</li>
+        <li>Agresywne promocje wielkich graczy (Black Friday, wyprzedaże)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FINANSE -->
+<section id="finanse">
+  <div class="section-tag">04 — Plan Finansowy</div>
+  <h2>PROGNOZY<br>FINANSOWE</h2>
+  <div class="finance-grid">
+    <div class="finance-card reveal">
+      <div class="finance-amount">480K</div>
+      <div class="finance-label">Kapitał startowy (PLN)</div>
+      <div class="finance-note">Wynajem, wyposażenie, rezerwa</div>
+    </div>
+    <div class="finance-card reveal">
+      <div class="finance-amount">1,2M</div>
+      <div class="finance-label">Prognoza rok 1 (PLN)</div>
+      <div class="finance-note">Przychody brutto sklep+usługi</div>
+    </div>
+    <div class="finance-card reveal">
+      <div class="finance-amount">3,8M</div>
+      <div class="finance-label">Prognoza rok 3 (PLN)</div>
+      <div class="finance-note">3 lokalizacje + e-commerce</div>
+    </div>
+    <div class="finance-card reveal">
+      <div class="finance-amount">18%</div>
+      <div class="finance-label">Marża netto (rok 2)</div>
+      <div class="finance-note">Po optymalizacji operacyjnej</div>
+    </div>
+  </div>
+
+  <h3 style="margin-bottom:8px;">Plan Rozwoju — Oś czasu</h3>
+  <p style="color:var(--muted);font-size:0.85rem;margin-bottom:0">Trzyletnia ścieżka wzrostu</p>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Q1–Q2 2025</div>
+      <h4>Faza Startu</h4>
+      <p>Otwarcie pierwszego flagship store w Warszawie (Mokotów/Wola). Uruchomienie e-commerce. Budowanie social media od zera.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Q3–Q4 2025</div>
+      <h4>Stabilizacja</h4>
+      <p>Uruchomienie programu lojalnościowego STRIDEX PASS. Podpisanie umów z InPost i DPD. Pierwsza limitowana kolekcja.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">2026</div>
+      <h4>Ekspansja</h4>
+      <p>Drugi sklep (Kraków lub Wrocław). Wejście na rynki online Czech i Słowacji. Partnerstwa z siłowniami sieciowymi.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">2027</div>
+      <h4>Skalowanie</h4>
+      <p>5 lokalizacji w Polsce. Własna linia produkcji w Polsce. Poszukiwanie inwestora serii A (5–10M PLN).</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOSTĘPNOŚĆ 24/7 -->
+<section id="dostepnosc">
+  <div class="big-247">24/7</div>
+  <div class="dostep-content">
+    <div class="section-tag" style="display:inline-block">05 — Dostępność</div>
+    <h2 style="margin-top:16px">ZAWSZE<br>OTWARTY</h2>
+    <p>STRIDEX nie śpi. Sklep, punkt paczek, strefa fitness i kawiarnia dostępne całą dobę. Bo sport, zakupy i logistyka nie mają godzin pracy.</p>
+    <div class="dostep-features">
+      <div class="dostep-feat reveal">
+        <div class="icon">🏪</div>
+        <h4>Sklep Stacjonarny</h4>
+        <p>Pon–Nd, 00:00–24:00<br>Ochroniarz + samoobsługa nocna</p>
+      </div>
+      <div class="dostep-feat reveal">
+        <div class="icon">📦</div>
+        <h4>Automaty Paczkowe</h4>
+        <p>Zewnętrzne, 24/7<br>InPost, DPD, DHL</p>
+      </div>
+      <div class="dostep-feat reveal">
+        <div class="icon">💪</div>
+        <h4>Strefa Fitness</h4>
+        <p>Karta dostępu 24/7<br>Pełne wyposażenie</p>
+      </div>
+      <div class="dostep-feat reveal">
+        <div class="icon">☕</div>
+        <h4>Bar Energetyczny</h4>
+        <p>6:00–22:00 obsługa<br>Automat 24/7 po godzinach</p>
+      </div>
+      <div class="dostep-feat reveal">
+        <div class="icon">🛒</div>
+        <h4>E-Commerce</h4>
+        <p>Sklep online 24/7<br>Dostawa Next Day</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-tag">06 — Założyciele</div>
+  <h2>TEAM<br>STRIDEX</h2>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">MK</div>
+      <h4>Marek Kowalski</h4>
+      <div class="team-role">CEO & Co-Founder</div>
+      <p>10 lat w branży retail sportowego. Były dyrektor regionalny Decathlon Polska. Wizjoner modelu 24/7.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">AZ</div>
+      <h4>Anna Zawadzka</h4>
+      <div class="team-role">CMO & Brand Director</div>
+      <p>Twórczyni tożsamości marki STRIDEX. Doświadczenie w Nike EMEA i agencji brandingowej w Berlinie.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">TN</div>
+      <h4>Tomasz Nowak</h4>
+      <div class="team-role">CFO & Operations</div>
+      <p>Ekspert finansowania startupów. Nadzoruje model operacyjny 24/7 i negocjacje z operatorami logistycznymi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="kontakt-inner">
+    <div class="section-tag" style="display:inline-block">07 — Kontakt</div>
+    <h2 style="margin-top:16px">ZACZNIJMY<br>ROZMOWĘ</h2>
+    <p>Szukamy inwestorów, partnerów logistycznych i ambasadorów marki. Napisz do nas.</p>
+    <div class="kontakt-grid">
+      <div class="kontakt-item">
+        <div class="k-label">E-mail</div>
+        <div class="k-val">hello@stridex.pl</div>
+      </div>
+      <div class="kontakt-item">
+        <div class="k-label">Telefon</div>
+        <div class="k-val">+48 600 247 365</div>
+      </div>
+      <div class="kontakt-item">
+        <div class="k-label">Siedziba</div>
+        <div class="k-val">ul. Sportowa 1, Warszawa</div>
+      </div>
+      <div class="kontakt-item">
+        <div class="k-label">NIP</div>
+        <div class="k-val">123-456-78-90</div>
+      </div>
+    </div>
+    <a href="mailto:hello@stridex.pl" class="btn-primary">Napisz do nas →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">STRIDE<span style="color:var(--white)">X</span></div>
+  <div>© 2025 STRIDEX Sp. z o.o. — Wszelkie prawa zastrzeżone</div>
+  <div>Biznes Plan v1.0 — Poufne</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.13;
+    ry += (my - ry) *.13;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button, .value-card, .service-card, .team-card, .finance-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '56px'; ring.style.height = '56px';
+      ring.style.opacity = '0.8';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
